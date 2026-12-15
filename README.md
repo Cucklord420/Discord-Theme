@@ -21,7 +21,22 @@ This repo hosts **only** my personal overrides (variables + extra CSS) and impor
 
 - The ClearVision CSS imports are pinned to one upstream commit, so upstream changes do not silently change the selected CSS revision. The online theme file and both pinned imports still require GitHub Raw access. The four background images remain live Imgur dependencies and can be unavailable or change independently; they are not cached locally because redistribution rights have not been verified.
 - There is no automatic offline cache or fallback theme. If GitHub Raw is unavailable, the online theme or its ClearVision imports may fail to load. If Imgur is unavailable, the related backgrounds may be missing. To return to a known baseline while network access is unavailable, turn off this custom theme in Vencord and use Discord's normal appearance; re-enable it after access returns.
-- This is the documented recovery path, not a Vencord runtime result. Import-failure rendering, image fallbacks, contrast, overlays, and settings scrolling remain untested; see [Issue #13](https://github.com/Cucklord420/Discord-Theme/issues/13) for runtime acceptance.
+- For client acceptance, track [#13](https://github.com/Cucklord420/Discord-Theme/issues/13) and the image dependencies in [#26](https://github.com/Cucklord420/Discord-Theme/issues/26).
+
+## Checking a theme update
+
+The offline Rust tests in [tests/theme.rs](tests/theme.rs) check the import order, four image references, and the selectors for [ClearVision 7.0.1 credits](https://github.com/ClearVision/ClearVision-v7/blob/d36064149577a541b5e66de0b471c5c29128996b/src/theme/misc/_watermarks.scss) and [the app backdrop](https://github.com/ClearVision/ClearVision-v7/blob/d36064149577a541b5e66de0b471c5c29128996b/src/backend/_classes.scss#L273). Recheck those selectors when updating the pin.
+
+For both the online URL and local file, record the date, Discord and Vencord versions, CSS revision and window size. Repeat in light and dark mode at narrow and wide widths.
+
+| View | Check |
+| --- | --- |
+| Launch | Confirm both imports apply. With images unavailable, check text contrast and legibility on the home icon, wallpaper, profile popout and profile dialog. |
+| Title and settings | Check the credit leaves no gap. Use title controls, open an ordinary ClearVision link and scroll both settings panes. |
+| Modal and picker | Check dimming behind a modal and click a dialog control. Emoji and GIF pickers and a search header alone should leave the app undimmed. |
+| Offline | Distinguish missing imports from missing images. Confirm disabling the theme restores usable controls. |
+
+On 12-14-2026 the two pinned imports still matched the hashes below. GitHub Raw served plain text with `nosniff`. [Vencord desktop source](https://github.com/Vendicated/Vencord/blob/a27255465f7c22389c6347a666dce4d70153e520/src/main/csp/index.ts#L151-L157) assigns the CSS media type to stylesheets. A local Chrome 158 fixture replayed the pinned bytes with that type and checked the controls, scrolling and overlays. Unavailable imports and plain-text responses with `nosniff` left the base styles unapplied. Four image header checks returned HTTP 200 and `image/jpeg`. No images were fetched or bundled. Live Vencord behavior, contrast and image rights remain unverified.
 
 ## External dependency record (checked 11-22-2026; rechecked 11-30-2026)
 

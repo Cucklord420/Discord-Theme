@@ -31,3 +31,12 @@ jobs:
         run: |
           test -s theme.css
           ./node_modules/.bin/prettier theme.css > /dev/null
+
+      - name: Install pinned Rust for the offline theme tests
+        run: rustup toolchain install 1.100.1 --profile minimal --no-self-update
+
+      - name: Compile the theme tests
+        run: rustc +1.100.1 --edition=2021 -D warnings --test tests/theme.rs -o "$RUNNER_TEMP/theme-tests"
+
+      - name: Check pinned imports, image references and selectors
+        run: '"$RUNNER_TEMP/theme-tests"'

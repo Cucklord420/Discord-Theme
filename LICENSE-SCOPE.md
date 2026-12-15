@@ -25,3 +25,7 @@ The new `AGENTS.md`, `.gitignore`, `package.json`, and `package-lock.json`, plus
 ## New material proposed by PR #32 — 2026-10-17
 
 The removal of the overbroad ClearVision link selector in `theme.css` proposed by PR #32 is an original contribution licensed under AGPL-3.0-only with the complete terms in [LICENSE](LICENSE). The pre-existing theme overrides remain under the Unlicense; imported ClearVision styles retain Apache-2.0, and this notice grants no rights in linked images.
+
+## PR #34 additions on 12-14-2026
+
+The new Rust checks, their workflow steps, the selector corrections and the original testing guidance are covered by [AGPL-3.0-only](LICENSE). Existing Unlicense permissions and third-party attribution remain in effect. No external artwork or ClearVision stylesheet is included.
