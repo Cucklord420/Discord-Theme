@@ -7,8 +7,8 @@
  *   - OR put this file in %appdata%\vencord\themes and enable it
  */
 
-@import url("https://clearvision.github.io/ClearVision-v7/main.css");
-@import url("https://clearvision.github.io/ClearVision-v7/vencord.css");
+@import url("https://raw.githubusercontent.com/ClearVision/ClearVision-v7/f4dababa725309de554ad1aa46291003406a3d1e/main.css");
+@import url("https://raw.githubusercontent.com/ClearVision/ClearVision-v7/f4dababa725309de554ad1aa46291003406a3d1e/vencord.css");
 
 /* ==================== Theme variables (safe to tweak) ==================== */
 :root {
@@ -81,27 +81,18 @@
 
 /* ==================== Custom overrides ==================== */
 
-/* Hide ClearVision credit/watermark (Discord class names change often) */
-#app-mount .leading_c38106,
-#app-mount .leading_c38106::before,
-#app-mount .leading_c38106::after,
-#app-mount [class*="clearvision"],
-#app-mount [class*="ClearVision"],
-#app-mount [class*="cv-"][class*="watermark"],
-#app-mount [class*="watermark"][class*="cv-"] {
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* ClearVision 7.0.1 adds the credit as generated text. Keep the title
+   controls, settings information and ordinary links visible and clickable. */
+#app-mount .info_C_Rpm7::after,
+#app-mount .leading_3zSH5d::before,
+#app-mount .leading_3zSH5d::after {
   content: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
 
 /* Emoji/GIF popouts should NOT dim the app:
    Only dim+blur for:
    - Settings view (standardSidebarView)
-   - Full-screen modal backdrops (backdrop-*)
+   - Full-screen modal backdrops (pinned class and legacy backdrop-*)
 */
 @supports selector(:has(*)) {
 
@@ -135,11 +126,12 @@
   }
 
   /* Turn ON when a full-screen backdrop exists (real modals) */
-  #app-mount:has([class*="backdrop-"])::after {
+  #app-mount:has(.backdrop__78332, [class*="backdrop-"])::after {
     opacity: 1;
   }
 
   /* Blur/dim the native full-screen backdrop too (keeps modals sharp) */
+  .backdrop__78332,
   [class*="backdrop-"] {
     background: rgba(0, 0, 0, var(--dim-alpha)) !important;
     -webkit-backdrop-filter: blur(var(--dim-blur));
